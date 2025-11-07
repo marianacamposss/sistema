@@ -1,0 +1,23 @@
+{% extends 'modelo.html' %}
+{% block conteudo %}
+
+<h1>Cadastro de produtos</h1><br>
+<form action="/cadastrar" method="POST">
+    <label>Nome do produto</label><br>
+    <input type="text" name="nome" required> <br><br>
+    <label>Descrição do produto</label><br>
+    <input type="text" name="descricao" required> <br><br>
+    <label>Categoria do produto</label><br>
+    <input type="text" name="categoria" required> <br><br>
+    <label>Quantidade de produto</label><br>
+    <input type="number" name="quantidade" min="0" required> <br><br>
+    <label>Estoque minimo</label><br>
+    <input type="number" name="estoque_minimo" min="0" required> <br><br>
+
+    <button type="submit">Cadastrar</button>
+    <a href="/produtos">Voltar</a>
+
+</form>
+
+
+{% endblock %}

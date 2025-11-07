@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de gestão</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestão</h1>
+    </header>
+    <nav>
+        {% if session.get('usuario') %}
+        <p>Olá {{ session['usuario']}}</p>
+        <a href="/logout">SAIR</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% with mensagem = get_flashed_messages() %}
+            {% if mensagem %}
+            <p>{{ mensagem[-1] }}</p>
+            {% endif %}
+        {% endwith %}
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+    <footer>
+        <p>Sistema de gestão- Mariana Meirelles</p>
+    </footer>
+</body>
+</html>

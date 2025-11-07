@@ -1,0 +1,24 @@
+{% extends 'modelo.html' %}
+{% block conteudo %}
+
+<h1>Gestão de produtos</h1><br>
+<a href="/adm">Voltar</a>
+<hr><br>
+<a href="/cadastrar">Cadastrar</a></hr><br>
+    <form action="/produtos" method="POST">
+        <label>Buscar:</label>
+        <input type="text" name="termo" value="{{ termo or ''}} "required>
+        <button></button>
+    </form>
+
+
+
+{% for p in produtos %}
+        <p>
+            <a href="/editar/{{p.idProduto}}">Editar</a> - 
+            <a href="/excluir/{{p.idProduto}}">Excluir</a> 
+             NOME: {{p.nome}} - DESCRIÇÃO: {{p.descricao}} - CATEGORIA: {{p.categoria}} - QUANTIDADE: {{p.quantidade}} - ESTOQUE MÍNIMO: {{p.estoque_minimo}}
+            </p>
+{% endfor %}
+
+{% endblock %}

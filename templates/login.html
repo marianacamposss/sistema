@@ -1,0 +1,14 @@
+{% extends 'modelo.html' %}
+{% block conteudo %}
+
+<form action="/" method="POST">
+    <h1>Faça seu login</h1><br>
+    <label>Nome</label><br>
+    <input type="input" name="nome" required/><br>
+    <label>Senha</label><br>
+    <input type="password" name="senha" required/><br>
+    <br>
+    <button type="submit">Acessar</button>
+</form>
+
+{% endblock %}
